@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FNQ Organic Seedlings, Gardens & Produce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#2aa876;--accent-2:#ffb14e;--muted:#6b6b6b;--bg:#f7fbf6;--card:#fff}
+    *{box-sizing:border-box}body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);margin:0;color:#222}
+    header{background:linear-gradient(90deg,#e8faf0 0%, #fdf7f1 100%);padding:20px;position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(0,0,0,0.04)}
+    .container{max-width:1100px;margin:0 auto;padding:0 18px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#58c09a);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-family:Comfortaa;font-size:18px}
+    .brand h1{margin:0;font-size:18px}
+    nav{margin-left:auto;display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:600;border:none;cursor:pointer}
+    .btn.alt{background:var(--accent-2);color:#fff}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;padding:36px 0}
+    .hero h2{font-family:Comfortaa;font-size:36px;margin:0 0 10px}
+    .lead{color:var(--muted);margin-bottom:18px}
+    .card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 6px 24px rgba(10,20,30,0.06)}
+    .features{display:flex;gap:10px;margin-top:12px}
+    .feature{padding:10px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfffb);font-size:14px}
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+    .product{background:linear-gradient(180deg,#fff,#fbfff9);padding:14px;border-radius:14px;display:flex;flex-direction:column}
+    .product img{height:140px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+    .product h3{margin:0;font-size:16px}
+    .price{font-weight:700;margin-top:6px}
+    .meta{color:var(--muted);font-size:13px}
+    .controls{margin-top:auto;display:flex;gap:8px;align-items:center}
+    .qty{width:48px;padding:6px;border-radius:10px;border:1px solid #eee;text-align:center}
+    .cart{position:fixed;right:18px;bottom:18px;background:linear-gradient(180deg,#fff,#f6fff6);padding:12px;border-radius:14px;box-shadow:0 10px 28px rgba(7,15,20,0.12);min-width:280px}
+    footer{padding:28px 18px;margin-top:28px}
+    .two-col{display:flex;gap:20px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(42,168,118,0.12);color:var(--accent);font-weight:600}
+    @media (max-width:880px){ .hero{grid-template-columns:1fr;} nav{display:none} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center;">
+      <div class="brand">
+        <div class="logo">FNQ</div>
+        <div>
+          <h1>FNQ Organic Seedlings<br/><small style="font-size:12px;color:var(--muted)">Gardens & Produce</small></h1>
+        </div>
+      </div>
+      <nav>
+        <a class="btn" href="#products">Shop</a>
+        <a class="btn alt" href="#about">About</a>
+        <button class="btn" id="open-cart">Cart (<span id="cart-count">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h2>Fresh seedlings, garden starts, and seasonal produce — straight from FNQ.</h2>
+        <p class="lead">Playful yet professional: seedling bundles, potted herbs, native plants and fresh fruit & veg. Supporting local growers with organic care.</p>
+        <div class="card">
+          <div class="two-col">
+            <div style="flex:1">
+              <div class="pill">Organic • Sustainable • Local</div>
+              <p style="margin-top:12px">Order online for pickup or local delivery across FNQ. Secure checkout, easy returns, and planting tips included.</p>
+              <div style="display:flex;gap:10px;margin-top:10px">
+                <a class="btn" href="#products">Start shopping</a>
+                <a class="btn alt" href="#contact">Contact us</a>
+              </div>
+            </div>
+            <div style="width:220px">
+              <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=example" alt="seedlings" style="width:100%;border-radius:12px;">
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+          <div class="feature card">Seedlings & Starts</div>
+          <div class="feature card">Planting Tips Included</div>
+          <div class="feature card">Pickup & Local Delivery</div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin-top:0">Featured bundle</h3>
+          <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca5?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=example" style="width:100%;border-radius:12px;margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <strong>Starter Garden Bundle</strong>
+              <div class="meta">3 herbs + 5 veggie seedlings</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">$49.00</div>
+              <small class="meta">Pickup or delivery</small>
+            </div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" onclick="addToCart('starter_bundle',1)">Add</button>
+            <a href="#products" style="align-self:center;text-decoration:none;color:var(--accent);font-weight:600">View all</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="products" style="margin-top:20px">
+      <h2 style="margin-bottom:6px">Shop our products</h2>
+      <p class="meta">Hand-picked products, updated by FNQ team.</p>
+      <div class="products-grid" id="product-grid"></div>
+    </section>
+
+    <section id="about" style="margin-top:34px">
+      <h2>About FNQ Organic</h2>
+      <div class="card" style="margin-top:12px">
+        <p>FNQ Organic Seedlings, Gardens & Produce grows and supplies organic seedlings and seasonal produce across Far North Queensland. We focus on sustainable practices, community support and education.</p>
+        <p class="meta">Local pickup, delivery and workshops available. Want to partner? Get in touch.</p>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:24px">
+      <h2>Contact & Pickup</h2>
+      <div class="card" style="margin-top:12px">
+        <p><strong>Pickup location:</strong> 12 Greenway Rd, Cairns (example)</p>
+        <p><strong>Hours:</strong> Mon–Sat 8:00–15:00</p>
+        <p><strong>Email:</strong> orders@fnqorganic.example</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="cart card" id="cart" style="display:none">
+    <h4>Your cart</h4>
+    <div class="cart-items" id="cart-items"></div>
+    <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+      <div><strong>Total:</strong> $<span id="cart-total">0.00</span></div>
+      <div>
+        <button class="btn" id="checkout-btn">Checkout</button>
+      </div>
+    </div>
+    <div style="margin-top:8px;text-align:center;font-size:12px;color:var(--muted)">Orders processed securely</div>
+  </div>
+
+  <div id="checkout-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);align-items:center;justify-content:center;padding:18px">
+    <div style="background:#fff;border-radius:16px;padding:18px;max-width:720px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,0.25)">
+      <h3>Checkout</h3>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:12px">
+        <form id="checkout-form">
+          <label>Full name<br><input required name="name" style="width:100%;padding:8px;border-radius:10px;border:1px solid #eee"></label>
+          <label style="display:block;margin-top:8px">Email<br><input required name="email" type="email" style="width:100%;padding:8px;border-radius:10px;border:1px solid #eee"></label>
+          <label style="display:block;margin-top:8px">Phone<br><input name="phone" style="width:100%;padding:8px;border-radius:10px;border:1px solid #eee"></label>
+          <label style="display:block;margin-top:8px">Address (for delivery)<br><input name="address" style="width:100%;padding:8px;border-radius:10px;border:1px solid #eee"></label>
+          <div style="margin-top:10px">
+            <label><input type="radio" name="fulfillment" value="pickup" checked> Pickup</label>
+            <label style="margin-left:12px"><input type="radio" name="fulfillment" value="delivery"> Delivery (+$8)</label>
+          </div>
+          <div style="margin-top:12px">
+            <label>Payment method</label>
+            <select name="payment_method" style="width:100%;padding:8px;border-radius:10px;border:1px solid #eee;margin-top:6px">
+              <option value="mock">Pay on Delivery / Mock</option>
+              <option value="stripe">Stripe Checkout (requires setup)</option>
+            </select>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" type="submit">Place order</button>
+            <button type="button" id="cancel-checkout" style="background:#eee;border-radius:10px;padding:8px 12px;border:none">Cancel</button>
+          </div>
+        </form>
+        <div style="background:#fbfff9;border-radius:12px;padding:12px">
+          <h4>Order summary</h4>
+          <div id="order-summary"></div>
+          <div style="margin-top:10px;display:flex;justify-content:space-between"><div>Subtotal</div><div>$<span id="sum-sub">0.00</span></div></div>
+          <div style="display:flex;justify-content:space-between"><div>Delivery</div><div>$<span id="sum-del">0.00</span></div></div>
+          <div style="font-weight:700;margin-top:8px;display:flex;justify-content:space-between"><div>Total</div><div>$<span id="sum-total">0.00</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="font-size:14px">© FNQ Organic Seedlings, Gardens & Produce</div>
+      <div style="color:var(--muted);font-size:13px">Built with care • Local, organic & playful</div>
+    </div>
+  </footer>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    // API base - change to deployed server URL when live
+    const API_BASE = 'http://localhost:4242';
+
+    const PRODUCTS = [
+      {id:'seedling_tomato',name:'Tomato Seedling (1)',price:6.5,inventory:50,meta:'Heirloom',img:'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=example'},
+      {id:'basil_pot',name:'Basil Pot (small)',price:8,inventory:35,meta:'Culinary basil',img:'https://images.unsplash.com/photo-1542444459-db1f1c4b0f12?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=example'},
+      {id:'lettuce_pack',name:'Lettuce pack (5)',price:12,inventory:20,meta:'Mixed baby lettuces',img:'https://images.unsplash.com/photo-1524594154908-65b8f0f4f6b0?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=example'},
+      {id:'starter_bundle',name:'Starter Garden Bundle',price:49,inventory:12,meta:'3 herbs + 5 veg seedlings',img:'https://images.unsplash.com/photo-1464965911861-746a04b4bca5?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=example'},
+      {id:'fruit_box',name:'Seasonal Fruit Box',price:28,inventory:15,meta:'6-8 items',img:'https://images.unsplash.com/photo-1506806732259-39c2d0268443?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=example'},
+    ];
+
+    const COUPONS = { 'WELCOME5': {type:'percent',value:5,uses:100}, 'FNQ10':{type:'fixed',value:10,uses:20} };
+    const ALLOWED_POSTCODES = ['4870','4871','4872','4873'];
+
+    const grid = document.getElementById('product-grid');
+    function renderProducts(){
+      grid.innerHTML='';
+      PRODUCTS.forEach(p=>{
+        const el = document.createElement('div'); el.className='product';
+        el.innerHTML = `
+          <img src="${p.img}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <div class="meta">${p.meta}</div>
+          <div class="price">$${p.price.toFixed(2)}</div>
+          <div class="controls">
+            <input class="qty" type="number" min="1" value="1" id="qty-${p.id}">
+            <button class="btn" onclick="addToCart('${p.id}', null)">Add to cart</button>
+          </div>
+        `;
+        grid.appendChild(el);
+      })
+    }
+    renderProducts();
+
+    const CART_KEY = 'fnq_cart_v1';
+    function getCart(){ return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
+    function saveCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); updateCartUI(); }
+    function addToCart(id, qty){
+      const q = qty || parseInt(document.getElementById('qty-'+id).value || 1,10);
+      const cart = getCart();
+      const item = cart.find(x=>x.id===id);
+      if(item) item.qty += q; else cart.push({id,qty:q});
+      saveCart(cart);
+      showMiniToast('Added to cart');
+    }
+    function updateCartUI(){
+      const cart = getCart();
+      const count = cart.reduce((s,i)=>s+i.qty,0);
+      document.getElementById('cart-count').innerText = count;
+      const itemsEl = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+      itemsEl.innerHTML = '';
+      let total = 0;
+      cart.forEach(ci=>{
+        const p = PRODUCTS.find(x=>x.id===ci.id);
+        const row = document.createElement('div');
+        row.style.display='flex';row.style.justifyContent='space-between';row.style.marginBottom='8px';
+        row.innerHTML = `<div>${p.name} <div class="meta">x ${ci.qty}</div></div><div>$${(p.price*ci.qty).toFixed(2)}</div>`;
+        itemsEl.appendChild(row);
+        total += p.price*ci.qty;
+      })
+      totalEl.innerText = total.toFixed(2);
+    }
+    updateCartUI();
+
+    document.getElementById('open-cart').addEventListener('click', ()=>{
+      const cartEl = document.getElementById('cart');
+      cartEl.style.display = cartEl.style.display === 'none' ? 'block' : 'none';
+    });
+
+    function showMiniToast(msg){
+      const t = document.createElement('div');
+      t.style.position='fixed';t.style.bottom='100px';t.style.right='18px';t.style.background='rgba(0,0,0,0.8)';t.style.color='#fff';t.style.padding='8px 12px';t.style.borderRadius='8px';t.style.zIndex=9999;t.innerText=msg;
+      document.body.appendChild(t);
+      setTimeout(()=>t.remove(),1800);
+    }
+
+    document.getElementById('checkout-btn').addEventListener('click', ()=>{
+      const cart = getCart();
+      if(cart.length===0){ alert('Your cart is empty'); return; }
+      openCheckout();
+    });
+
+    function openCheckout(){
+      document.getElementById('checkout-modal').style.display='flex';
+      renderOrderSummary();
+    }
+    document.getElementById('cancel-checkout').addEventListener('click', ()=>{
+      document.getElementById('checkout-modal').style.display='none';
+    });
+
+    function renderOrderSummary(){
+      const cart = getCart();
+      const summary = document.getElementById('order-summary');
+      const subEl = document.getElementById('sum-sub');
+      const delEl = document.getElementById('sum-del');
+      const totalEl = document.getElementById('sum-total');
+      summary.innerHTML='';
+      let sub = 0;
+      cart.forEach(ci=>{
+        const p = PRODUCTS.find(x=>x.id===ci.id);
+        const div = document.createElement('div');
+        div.style.display='flex';div.style.justifyContent='space-between';div.style.marginBottom='6px';
+        div.innerHTML = `<div>${p.name} <span class="meta">x ${ci.qty}</span></div><div>$${(p.price*ci.qty).toFixed(2)}</div>`;
+        summary.appendChild(div);
+        sub += p.price*ci.qty;
+      })
+      const delivery = document.querySelector('input[name="fulfillment"]:checked')?.value === 'delivery' ? 8.00 : 0.00;
+      subEl.innerText = sub.toFixed(2);
+      delEl.innerText = delivery.toFixed(2);
+      totalEl.innerText = (sub + delivery).toFixed(2);
+    }
+
+    document.querySelectorAll('input[name="fulfillment"]').forEach(r=>r.addEventListener('change', renderOrderSummary));
+
+    document.getElementById('checkout-form').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const form = new FormData(e.target);
+      const data = Object.fromEntries(form.entries());
+      const cart = getCart();
+      if(cart.length===0){alert('Cart is empty');return;}
+      let subtotal = 0;
+      cart.forEach(ci=>{ const p = PRODUCTS.find(x=>x.id===ci.id); subtotal += p.price*ci.qty; });
+      const delivery = data.fulfillment === 'delivery' ? 8.00 : 0.00;
+      const total = subtotal + delivery;
+
+      if(data.payment_method === 'mock'){
+        const order = {id:'ORD-'+Math.floor(Math.random()*90000+10000),customer:data,items:cart,subtotal,total,delivery};
+        localStorage.removeItem(CART_KEY);
+        updateCartUI();
+        document.getElementById('checkout-modal').style.display='none';
+        alert('Thank you! Your order has been placed. Order ID: ' + order.id);
+        return;
+      }
+
+      if(data.payment_method === 'stripe'){
+        try{
+          const resp = await fetch(API_BASE + '/create-checkout', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cart,customer:data,coupon:null,delivery:data.fulfillment==='delivery'})});
+          const json = await resp.json();
+          if(json.error){ alert('Error: '+json.error); return; }
+          if(json.checkoutUrl){ window.location.href = json.checkoutUrl; return; }
+          const stripe = Stripe(json.publishableKey || json.publishableKeyFallback || 'pk_test_replace');
+          await stripe.redirectToCheckout({sessionId:json.sessionId});
+        }catch(err){ console.error(err); alert('Checkout failed'); }
+      }
+    });
+
+    function removeFromCart(id){
+      const cart = getCart().filter(x=>x.id!==id);
+      saveCart(cart);
+    }
+
+    document.getElementById('cart').style.display = 'block';
+    window.addToCart = addToCart;
+  </script>
+</body>
+</html>
